@@ -128,6 +128,10 @@ ul{padding:0;list-style:none}
   letter-spacing:.005em;position:relative;z-index:2;line-height:1;
 }
 .nav-right{display:flex;align-items:center;gap:clamp(14px,2vw,28px);position:relative;z-index:2}
+.nav-rating{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.01em;transition:color .3s}
+.nav-rating:hover{color:#fff}
+.nav-rating b{color:#F0EBE8;font-weight:500}
+.nav-rating .rate-star{color:#FFC24B;font-size:11.5px;line-height:1}
 .nav-meta{font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.01em}
 .nav-cta{
   font-size:13.5px;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:9px 18px;
@@ -193,20 +197,6 @@ body.menu-open{overflow:hidden}
   max-width:430px;margin:0 0 clamp(28px,5vw,64px) clamp(0px,2vw,28px);
   font-size:clamp(14px,1.1vw,16px);color:#E4DFDC;line-height:1.55;
 }
-/* ---------- google puan rozeti ---------- */
-.hero-rating{
-  display:inline-flex;align-items:center;gap:9px;
-  margin:0 0 clamp(20px,3vw,34px) clamp(0px,2vw,28px);
-  padding:8px 15px 8px 13px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.24);background:rgba(12,12,13,.34);
-  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
-  font-size:12.5px;line-height:1;color:rgba(237,232,229,.80);text-decoration:none;
-  transition:border-color .3s var(--ease),background .3s var(--ease);
-}
-.hero-rating:hover{border-color:var(--pink);background:rgba(255,77,141,.10)}
-.hero-rating .rating-stars{color:#FFC24B;font-size:10.5px;letter-spacing:.14em}
-.hero-rating b{color:#F3EEEC;font-weight:600}
-
 .hero-title{display:flex;flex-direction:column;gap:6px}
 .eyebrow{font-size:clamp(17px,2.1vw,30px);letter-spacing:-.01em;color:#F0EBE8}
 .hero-title h1{
@@ -346,6 +336,11 @@ body.menu-open{overflow:hidden}
 .result-facts{display:flex;justify-content:space-between;gap:clamp(16px,2vw,28px);margin:clamp(22px,3vw,34px) 0 0;padding-top:18px;border-top:1px solid var(--line)}
 .result-facts dt,.result-facts dd,.mini-meta dt,.mini-meta dd{margin:0}
 .result-facts dd{font-size:clamp(20px,1.9vw,27px);letter-spacing:-.03em;margin-top:4px;white-space:nowrap}
+.result-facts{flex-wrap:wrap}
+.fact-google{flex:1 1 100%;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px}
+.fact-google dd a{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.fact-google .fact-stars{color:#FFC24B;font-size:.42em;letter-spacing:.14em;transform:translateY(-.18em)}
+.fact-note{font-size:11.5px;color:var(--dim);letter-spacing:.02em;font-weight:400}
 .result-intro .btn{margin-top:18px}
 .result-quote-card{display:flex;flex-direction:column;gap:18px}
 .person{display:flex;align-items:center;gap:12px}
@@ -601,6 +596,8 @@ body.menu-open{overflow:hidden}
   .footer-cols{grid-template-columns:1fr 1fr}
   .footer-col--wide{grid-column:1/-1}
   .nav-meta{display:none}
+  .nav-rating{font-size:12px}
+  .nav-rating .rate-full{display:none}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .stat strong{font-size:clamp(26px,8vw,38px)}
   .stats-copy{grid-column:1/-1;margin-top:6px}
@@ -609,7 +606,6 @@ body.menu-open{overflow:hidden}
   .collage-item{position:static;flex:1 1 0;width:auto!important;aspect-ratio:4/5;transform:none!important}
   .c2,.c5{display:none}
   .hero-lead{margin-left:0;max-width:34ch}
-  .hero-rating{margin-left:0}
   .hero-title h1{font-size:20.5vw}
   .section{padding:64px 0}
 }
