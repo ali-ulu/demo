@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" width="1920" height="1200" role="img">
+<defs>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#ee4305" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#ff7a3c" stop-opacity=".85"/>
+      <stop offset=".62" stop-color="#ffd2a8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ee4305" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b7ea8" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#9fc4e8" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3b5878" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#e8eef5" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".7" cy=".4" r=".6">
+      <stop offset="0" stop-color="#3d2a20" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0e0e0f" stop-opacity="0"/>
+    </radialGradient>
+    
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    <feBlend in="SourceGraphic" mode="overlay"/>
+  </filter>
+</defs>
+<g filter="url(#grain)">
+
+  <rect width="1920" height="1200" fill="#0b0b0c"/>
+  <rect width="1920" height="1200" fill="url(#glow)"/>
+  <g filter="url(#soft)">
+    <path d="M-120 980 C 380 760, 720 520, 1080 470 C 1400 425, 1650 300, 2040 120"
+          fill="none" stroke="url(#warm)" stroke-width="86"/>
+    <path d="M-80 300 C 320 420, 760 470, 1120 360 C 1450 260, 1700 330, 2020 520"
+          fill="none" stroke="url(#cool)" stroke-width="120"/>
+    <path d="M-100 700 C 400 640, 760 780, 1180 690 C 1520 615, 1760 660, 2020 820"
+          fill="none" stroke="url(#silver)" stroke-width="90"/>
+    <path d="M-60 1120 C 500 980, 900 1000, 1300 860 C 1600 755, 1820 760, 2000 900"
+          fill="none" stroke="url(#warm)" stroke-width="70" opacity=".55"/>
+  </g>
+  <g filter="url(#soft2)" opacity=".8">
+    <path d="M-80 560 C 420 520, 780 600, 1150 520 C 1500 445, 1780 470, 2020 620"
+          fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="8"/>
+    <path d="M-60 760 C 380 690, 820 760, 1210 660 C 1520 580, 1800 610, 2020 700"
+          fill="none" stroke="#dfe8f2" stroke-opacity=".22" stroke-width="4"/>
+  </g>
+  <g filter="url(#soft2)" opacity=".55">
+    <path d="M-60 1120 C 500 980, 900 1000, 1300 860 C 1600 755, 1820 760, 2000 900"
+          fill="none" stroke="url(#warm)" stroke-width="34"/>
+  </g>
+  <rect width="1920" height="1200" fill="#0e0e0f" opacity=".18"/>
+
+</g>
+</svg>
