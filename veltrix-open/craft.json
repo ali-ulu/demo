@@ -1,13 +1,17 @@
 {
   "kind": "website",
   "target": "https://veltrix-template.webflow.io/",
-  "request": "Recreate the open Veltrix marketing theme as a self-contained static site with local assets, working navigation and FAQ accordion.",
+  "request": "Recreate the open Veltrix marketing theme as a light-theme static site with local assets, a dark switch, working navigation and FAQ accordion.",
   "stack": "Static HTML, CSS and JavaScript (no build step)",
   "mode": "clean-room",
   "app_in_root": true,
   "status": "ready",
   "created_at": "2026-12-02",
-  "widths": [1440, 1024, 390],
+  "widths": [
+    1440,
+    1024,
+    390
+  ],
   "capture": "capture/",
   "checks": "checks/",
   "entry": "index.html"

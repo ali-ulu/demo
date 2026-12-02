@@ -3,6 +3,36 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- theme ---------- */
+  const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const themeBgs = document.querySelectorAll("[data-theme-bg]");
+
+  const applyTheme = (theme, persist) => {
+    const dark = theme === "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    if (themeMeta) themeMeta.content = dark ? "#0e0e0f" : "#f5f1eb";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    }
+    themeBgs.forEach((img) => {
+      const next = dark ? img.dataset.bgDark : img.dataset.bgLight;
+      if (next && img.getAttribute("src") !== next) img.setAttribute("src", next);
+    });
+    if (persist) {
+      try {
+        localStorage.setItem("veltrix-theme", root.dataset.theme);
+      } catch (e) {}
+    }
+  };
+
+  applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+  themeToggle?.addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  });
+
   /* ---------- nav state ---------- */
   const nav = document.querySelector("[data-nav]");
   if (nav) {
