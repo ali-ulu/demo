@@ -59,6 +59,23 @@ titles, `How we work` with numbered steps `01–04`, `Hear from our clients`, FA
 Images without alt: `0`. Unnamed controls: `2` (two bare `<a>` elements in the original). The
 rebuild names every control.
 
+## Light theme
+
+The original is a dark site. The rebuild keeps its measured type, spacing, accent and layout but
+renders a light theme by default, with the dark palette available from the header switch. The light
+values are a design decision, not captured values:
+
+| Item | Light build |
+| --- | --- |
+| Page / footer | `#f5f1eb` / `#ebe4da` |
+| Surface / raised | `#fffdf9` / `#f1ebe2` |
+| Text / muted | `#141210` / `#514a43` |
+| Lines | `rgba(23,20,17,.14)` and `.085` |
+| Hero art | `bg-streaks-light.svg` (sunlit ribbons) |
+
+Contrast was checked against WCAG AA for body text on `#f5f1eb`; large display type keeps the
+original's softer gradient.
+
 ## How this was used
 
 The measured tokens drive `assets/css/style.css`: the type scale, the `100px/64px` section

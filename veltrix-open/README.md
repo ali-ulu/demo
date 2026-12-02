@@ -1,8 +1,9 @@
 # Veltrix Open
 
 A self-contained, static rebuild of the [Veltrix Webflow template](https://veltrix-template.webflow.io/)
-(a [Lunis Design](https://lunisdesign.com) template). Hand-written HTML, CSS and JavaScript with
-**no remote assets and no build step** — the whole site runs from this folder.
+(a [Lunis Design](https://lunisdesign.com) template), in a **light theme by default** with a dark
+switch. Hand-written HTML, CSS and JavaScript with **no remote assets and no build step** — the
+whole site runs from this folder.
 
 - Live preview: <https://ali-ulu.github.io/demo/veltrix-open/>
 - Case page: <https://ali-ulu.github.io/demo/veltrix-open/work.html>
@@ -39,6 +40,7 @@ runtime — only outbound links in the footer and menu.
 
 ## Interactions
 
+- Light/dark theme switch in the header, remembered in `localStorage`; light is the default.
 - Sticky header that gains a blurred background after the first scroll.
 - Fullscreen menu with staggered link reveal, body scroll lock, `Esc` to close and focus return.
 - Accessible FAQ accordion (`aria-expanded`, `aria-controls`, one panel open at a time).
@@ -46,14 +48,32 @@ runtime — only outbound links in the footer and menu.
 - Customer marquee, work-card hover states and touch-visible arrows.
 - Anchor navigation closes the menu before scrolling.
 
+## Theme
+
+The template is dark. This build reinterprets it as a warm paper light theme and keeps the dark
+version one click away. Both palettes share the same accent and type scale.
+
+| | Light (default) | Dark |
+| --- | --- | --- |
+| Page | `#f5f1eb` | `#0e0e0f` |
+| Footer | `#ebe4da` | `#08080a` |
+| Surface | `#fffdf9` | `#151516` |
+| Text | `#141210` | `#f5f3f1` |
+| Muted | `#514a43` | `#a8a5a2` |
+| Lines | `rgba(23,20,17,.14)` | `rgba(255,255,255,.1)` |
+| Hero art | `bg-streaks-light.svg` | `bg-streaks.svg` |
+
+The choice is applied before first paint by a tiny inline script, so a saved dark theme does not
+flash light on reload. Without JavaScript the light theme renders and all content stays visible.
+
 ## Design tokens
 
 Recovered from the original with Craft Anything's website capture (1440 / 1024 / 390 px):
 
 | Token | Original | Build |
 | --- | --- | --- |
-| Background | `#0e0e0f`, footer `#000000` | same |
-| Accent | `#ee4305` / hover `#d34410` | same |
+| Background | `#0e0e0f`, footer `#000000` | light `#f5f1eb` / `#ebe4da`, dark as original |
+| Accent | `#ee4305` / hover `#d34410` | same in both themes |
 | Display type | Inter Tight, h1 `100.8px/500`, h2 `64px/500` | same at ≥992px |
 | Serif accent | Instrument Serif italic `400` | same |
 | Body | `16px/400`, muted `#ffffff99` | same |
@@ -66,8 +86,8 @@ section headings step down to `32px`.
 
 ## Artwork
 
-`tools/generate-art.py` writes every SVG from scratch: the diagonal light ribbons, the three-vessel
-still life, and the four project visuals. They use gradients, grain and blur only — no bitmaps from
+`tools/generate-art.py` writes every SVG from scratch: the dark and sunlit ribbon fields, the
+three-vessel still life, and the four project visuals. They use gradients, grain and blur only — no bitmaps from
 the template. Regenerate with:
 
 ```bash
