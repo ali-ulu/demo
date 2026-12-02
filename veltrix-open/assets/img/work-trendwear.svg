@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" width="1400" height="1100" role="img">
+<defs>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".8">
+      <stop offset="0" stop-color="#1b1b1d"/>
+      <stop offset="1" stop-color="#070708"/>
+    </radialGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#cfd6df" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3a3d"/>
+      <stop offset=".45" stop-color="#141416"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9aa3ad" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#3a3a3d" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    <feBlend in="SourceGraphic" mode="overlay"/>
+  </filter>
+</defs>
+<g filter="url(#grain)">
+
+  <rect width="1400" height="1100" fill="url(#bg)"/>
+  <g filter="url(#b1)">
+    <path d="M-100 240 C 300 100 640 330 940 190 C 1160 90 1300 160 1500 60"
+          fill="none" stroke="url(#silk)" stroke-width="150"/>
+    <path d="M-120 620 C 340 480 620 760 980 600 C 1180 510 1340 560 1520 460"
+          fill="none" stroke="url(#silk)" stroke-width="120"/>
+    <path d="M-120 940 C 320 820 700 1040 1040 900 C 1240 820 1380 850 1520 780"
+          fill="none" stroke="url(#silk)" stroke-width="100"/>
+  </g>
+  <g filter="url(#b2)">
+    <ellipse cx="700" cy="700" rx="300" ry="120" fill="#000" opacity=".5"/>
+  </g>
+  <g transform="rotate(-22 700 560)">
+    <rect x="470" y="380" width="470" height="300" rx="26" fill="url(#card)"/>
+    <rect x="470" y="380" width="470" height="300" rx="26" fill="none" stroke="url(#edge)" stroke-width="2"/>
+    <rect x="500" y="470" width="120" height="10" rx="5" fill="#8f8f94" opacity=".55"/>
+    <rect x="500" y="600" width="300" height="8" rx="4" fill="#8f8f94" opacity=".3"/>
+  </g>
+
+</g>
+</svg>
