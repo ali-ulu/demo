@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tüm Ekranlar · İstanbul Toplu Yemek Önizleme</title>
+<meta name="description" content="İstanbul Toplu Yemek talep ve teklif platformunun tüm demo ekranları.">
+<style>
+  :root { --cream:#faf7f2; --paper:#fff; --ink:#1d1b18; --muted:#716a61; --line:#e9e0d5; --brand:#dd5903; --brand-dark:#b44702; --brand-soft:#fff1e5; --green:#1f7a4d; --green-soft:#e9f6ef; --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --serif:Georgia,"Times New Roman",serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.55; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  header { background:rgba(255,255,255,.92); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; backdrop-filter:blur(10px); }
+  .top { display:flex; align-items:center; gap:14px; padding:14px 0; }
+  .mark { width:48px; height:48px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font-family:var(--serif); font-size:20px; font-weight:700; flex:none; }
+  .brand-name { font-family:var(--serif); font-size:22px; line-height:1.1; }
+  .brand-sub { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .top .back { margin-left:auto; font-size:13px; font-weight:700; color:var(--brand-dark); white-space:nowrap; }
+  .hero { padding:56px 0 30px; }
+  .eyebrow { color:var(--brand); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+  h1 { font-family:var(--serif); font-size:clamp(34px,5vw,54px); line-height:1.06; letter-spacing:-.02em; margin:10px 0 14px; }
+  .lead { color:var(--muted); max-width:720px; font-size:16px; margin:0; }
+  .notice { display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-left:4px solid var(--brand); border-radius:14px; padding:14px 16px; margin-top:24px; font-size:13.5px; }
+  .notice strong { color:var(--ink); }
+  .creds { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
+  .cred { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13px; }
+  .cred b { display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  code { background:#f4efe8; padding:2px 6px; border-radius:5px; font-size:12.5px; }
+  section { padding:26px 0 4px; }
+  .sec-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:14px; }
+  h2 { font-family:var(--serif); font-size:28px; margin:0; letter-spacing:-.01em; }
+  .sec-head p { margin:0; color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .card { display:flex; flex-direction:column; gap:6px; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:18px; min-height:118px; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .card:hover { transform:translateY(-2px); border-color:#f0c9ae; box-shadow:0 12px 28px rgba(70,45,20,.08); }
+  .card .num { width:28px; height:28px; border-radius:8px; background:var(--brand-soft); color:var(--brand-dark); display:grid; place-items:center; font-size:12px; font-weight:800; margin-bottom:2px; }
+  .card h3 { margin:0; font-size:16px; line-height:1.25; }
+  .card p { margin:0; color:var(--muted); font-size:12.5px; }
+  .badge { display:inline-block; width:max-content; margin-top:auto; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:4px 8px; border-radius:99px; background:var(--green-soft); color:var(--green); }
+  .badge.login { background:#fff1e5; color:var(--brand-dark); }
+  .badge.info { background:#eef3fb; color:#315b96; }
+  footer { margin-top:38px; padding:26px 0 38px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+  footer a { color:var(--brand-dark); font-weight:700; }
+  @media (max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:600px) { .wrap { padding:0 16px; } .hero { padding-top:36px; } .grid,.creds { grid-template-columns:1fr; } .top .back { font-size:12px; } .brand-name { font-size:19px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <span class="mark">İTY</span>
+    <div>
+      <div class="brand-name">İstanbul Toplu Yemek</div>
+      <div class="brand-sub">Talep &amp; Teklif Platformu</div>
+    </div>
+    <a class="back" href="./index.html">Siteye dön →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Demo ekran rehberi</span>
+    <h1>Tüm ekranlar tek sayfada.</h1>
+    <p class="lead">Müşteri, firma ve yönetim akışlarının tamamını buradan açabilirsiniz. Giriş gerektiren ekranlarda aşağıdaki demo hesaplarını kullanın.</p>
+    <div class="notice"><span>ℹ️</span><div><strong>Önizleme notu:</strong> Veriler tarayıcıda tutulur; ödeme 4242 test kartıyla simüle edilir. Gerçek tahsilat, e-posta veya SMS gönderilmez.</div></div>
+    <div class="creds">
+      <div class="cred"><b>Yönetici</b><code>admin@istanbultopluyemek.com</code> · <code>demo1234</code></div>
+      <div class="cred"><b>Firma</b><code>firma@demo.com</code> · <code>demo1234</code></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>Müşteri ekranları</h2><p>Talep → takip → teklif karşılaştırma</p></div>
+    <div class="grid">
+      <a class="card" href="./index.html"><span class="num">01</span><h3>Ana site</h3><p>Mevcut istanbultopluyemek.com görünümü; mobil uyumlu.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/talep"><span class="num">02</span><h3>Talep oluştur</h3><p>İlçe, kişi sayısı, hizmet günleri, menü ve iletişim bilgileri.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/talep/alindi/unxsK6oZom30"><span class="num">03</span><h3>Talep alındı</h3><p>Takip bağlantısı, talep numarası ve sonraki adım.</p><span class="badge">Örnek</span></a>
+      <a class="card" href="./app.html#/takip"><span class="num">04</span><h3>Tekliflerim</h3><p>Talep numarası ve telefon ile takip ekranına giriş.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/takip/unxsK6oZom30"><span class="num">05</span><h3>3 teklifli takip</h3><p>Firma A/B/C kodları, karşılaştırma, akıllı skor ve seçim.</p><span class="badge">Örnek</span></a>
+      <a class="card" href="./app.html#/ozet/unxsK6oZom30"><span class="num">06</span><h3>Anonim talep özeti</h3><p>Müşteri bilgisi içermeyen, WhatsApp'ta paylaşılabilir özet.</p><span class="badge">Örnek</span></a>
+      <a class="card" href="./app.html#/nasil-calisir"><span class="num">07</span><h3>Nasıl çalışır?</h3><p>Üç adımda karşılaştırmalı teklif anlatımı.</p><span class="badge">Herkese açık</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Firma ekranları</h2><p>Başvuru → onay → teklif → ödeme</p></div>
+    <div class="grid">
+      <a class="card" href="./app.html#/firma/giris"><span class="num">08</span><h3>Firma girişi</h3><p>Demo firma hesabıyla giriş.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/firma/basvuru"><span class="num">09</span><h3>Firma başvurusu</h3><p>İşletme bilgileri, ilçe/menü kapsamı ve belge yükleme.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/firma"><span class="num">10</span><h3>Firma paneli</h3><p>Bölgedeki açık talepler, bildirimler ve teklifler.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/firma/belgeler"><span class="num">11</span><h3>Belgelerim</h3><p>Belge durumları ve yeni belge yükleme.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/firma/profil/1"><span class="num">12</span><h3>Herkese açık firma profili</h3><p>Firma tanıtımı, ilçe kapsamı ve menü türleri.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/firma/talep/2"><span class="num">13</span><h3>Teklif hazırlama</h3><p>Kişi başı fiyat, menü özeti ve “Öde ve teklifi gönder”.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/firma/talep/2"><span class="num">14</span><h3>Teklif ödeme ekranı</h3><p>Teklif oluşturduktan sonra 299 TL test ödemesi.</p><span class="badge info">Akış içinde</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Yönetim ekranları</h2><p>Onay, eşleştirme, ödeme, banner ve raporlar</p></div>
+    <div class="grid">
+      <a class="card" href="./app.html#/admin/giris"><span class="num">15</span><h3>Yönetici girişi</h3><p>Demo yönetici hesabıyla giriş.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/admin"><span class="num">16</span><h3>Platform özeti</h3><p>Talepler, onaylı firmalar, teklifler ve net gelir.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/talepler"><span class="num">17</span><h3>Talep yönetimi</h3><p>Tüm talepler, teklif sayıları ve durumlar.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/talep/1"><span class="num">18</span><h3>Talep detayı</h3><p>Müşteri bilgisi, teklifler ve eşleşme durumu.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/firmalar"><span class="num">19</span><h3>Firma &amp; belge yönetimi</h3><p>Başvurular, belge onayı ve hızlı firma onayı.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/firma/2"><span class="num">20</span><h3>Firma detayı</h3><p>Belgeler, teklifler, ödemeler ve karar alanı.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/odemeler"><span class="num">21</span><h3>Ödemeler &amp; iadeler</h3><p>299 TL teklif ücretleri, iade ve net gelir.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/bolgeler"><span class="num">22</span><h3>Banner &amp; sponsorluk</h3><p>İlçe bazlı banner metni ve sponsor firma.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/raporlar"><span class="num">23</span><h3>Raporlar</h3><p>İlçe, firma ve teklif performansı.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/ayarlar"><span class="num">24</span><h3>Platform ayarları</h3><p>Teklif ücreti, maksimum teklif sayısı ve demo sıfırlama.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin/bildirimler"><span class="num">25</span><h3>Firma bildirimleri</h3><p>Firma bildirimleri ve okunma durumu.</p><span class="badge login">Giriş gerekir</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Bilgi ve yasal</h2><p>KVKK, gizlilik ve kurulum</p></div>
+    <div class="grid">
+      <a class="card" href="./kvkk.html"><span class="num">26</span><h3>KVKK aydınlatma metni</h3><p>Kişisel verilerin işlenmesine ilişkin metin.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./gizlilik.html"><span class="num">27</span><h3>Gizlilik politikası</h3><p>Veri saklama ve paylaşım esasları.</p><span class="badge">Herkese açık</span></a>
+      <a class="card" href="./app.html#/"><span class="num">28</span><h3>Platform ana sayfası</h3><p>Hızlı erişim, ilçe sponsorları ve PWA yükleme.</p><span class="badge">Herkese açık</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 İstanbul Toplu Yemek — demo önizleme · <a href="./index.html">Ana site</a> · <a href="./app.html#/talep">Talep oluştur</a> · <a href="./app.html#/admin/giris">Yönetim</a></div>
+</footer>
+</body>
+</html>
