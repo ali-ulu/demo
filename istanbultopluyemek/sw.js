@@ -1,4 +1,4 @@
-const VERSION = 'itp-v5';
+const VERSION = 'itp-v6';
 const CORE = [
   './', './index.html', './app.html', './ekranlar.html', './kvkk.html', './gizlilik.html',
   './assets/css/app.css', './mirror.css',

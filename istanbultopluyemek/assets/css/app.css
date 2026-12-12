@@ -612,3 +612,10 @@ input, select, textarea { font-size: 16px; } /* iOS odak zoom'unu engeller */
 .ad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .ad-grid .ad-banner { margin-top: 0; }
 @media (max-width: 767px) { .ad-grid { grid-template-columns: 1fr; } }
+
+/* Geniş tablolar mobilde kendi içinde kaydırılsın; grid çocukları taşırmasın. */
+.split > *, .grid > * { min-width: 0; }
+.table-wrap { max-width: 100
+/* Geniş tablolar mobilde kendi içinde kaydırılsın; grid çocukları taşırmasın. */
+.split > *, .grid > * { min-width: 0; }
+.table-wrap { max-width: 100%; }
