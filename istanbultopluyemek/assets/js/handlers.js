@@ -1,6 +1,8 @@
 (function (I) {
   'use strict';
   document.addEventListener('click', function (e) {
+    var demoGo = e.target.closest('[data-demo-go]');
+    if (demoGo) { switchDemo(demoGo.getAttribute('data-demo-go')); return; }
     var burger = e.target.closest('#appBurger');
     if (burger) {
       var d = document.getElementById('appDrawer');
@@ -24,6 +26,23 @@
     var act = e.target.closest('[data-act]');
     if (act) doAction(act);
   });
+
+  function switchDemo(role) {
+    var path = role === 'admin' ? '/admin' : role === 'supplier' ? '/firma' : '/';
+    if (role === 'admin') {
+      Store.logoutSupplier();
+      if (!Store.loginAdmin('admin@istanbultopluyemek.com', 'demo1234')) { I.setFlash('Demo yönetici oturumu açılamadı.', 'error'); I.render(); return; }
+      I.setFlash('Demo yönetici oturumu açıldı. Tüm yönetim panelleri üst menüde.', 'success');
+    } else if (role === 'supplier') {
+      Store.logoutAdmin();
+      if (!Store.loginSupplier('firma@demo.com', 'demo1234')) { I.setFlash('Demo firma oturumu açılamadı.', 'error'); I.render(); return; }
+      I.setFlash('Demo firma oturumu açıldı. Panel, belgeler ve teklif ekranları hazır.', 'success');
+    } else {
+      Store.logoutAdmin(); Store.logoutSupplier();
+      I.setFlash('Müşteri görünümüne geçildi.', 'success');
+    }
+    if (I.currentPath() === path) I.render(); else I.go(path);
+  }
 
   function doAction(el) {
     var act = el.getAttribute('data-act'), id = Number(el.getAttribute('data-id') || 0);

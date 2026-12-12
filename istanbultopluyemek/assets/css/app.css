@@ -615,7 +615,27 @@ input, select, textarea { font-size: 16px; } /* iOS odak zoom'unu engeller */
 
 /* Geniş tablolar mobilde kendi içinde kaydırılsın; grid çocukları taşırmasın. */
 .split > *, .grid > * { min-width: 0; }
-.table-wrap { max-width: 100
-/* Geniş tablolar mobilde kendi içinde kaydırılsın; grid çocukları taşırmasın. */
-.split > *, .grid > * { min-width: 0; }
 .table-wrap { max-width: 100%; }
+
+.demo-bar { background:#1d1b18; color:#fff; }
+.demo-bar .container { display:flex; align-items:center; gap:14px; min-height:46px; overflow-x:auto; scrollbar-width:none; }
+.demo-bar .container::-webkit-scrollbar { display:none; }
+.demo-bar-label { font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#bdb4aa; white-space:nowrap; }
+.demo-bar-links { display:flex; align-items:center; gap:6px; }
+.demo-bar button, .demo-bar a { appearance:none; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.07); color:#fff; border-radius:999px; padding:6px 12px; font:inherit; font-size:12px; font-weight:700; line-height:1.2; white-space:nowrap; cursor:pointer; }
+.demo-bar button:hover, .demo-bar a:hover { background:rgba(255,255,255,.14); }
+.demo-bar button.active, .demo-bar a.active { background:var(--brand); border-color:var(--brand); }
+.demo-bar a.hub { margin-left:auto; background:transparent; border-color:transparent; color:#ffc39b; }
+.subnav { background:#fff; border-bottom:1px solid var(--line); }
+.subnav .container { display:flex; gap:4px; overflow-x:auto; padding:8px 0; scrollbar-width:none; }
+.subnav .container::-webkit-scrollbar { display:none; }
+.subnav a { padding:7px 11px; border-radius:8px; font-size:13px; font-weight:600; color:var(--body); white-space:nowrap; }
+.subnav a:hover { background:#f5f1ea; }
+.subnav a.active { background:var(--brand-soft); color:var(--brand-dark); }
+@media (max-width: 720px) {
+  .demo-bar .container { gap:6px; padding-right:12px; }
+  .demo-bar-label { display:none; }
+  .demo-bar button, .demo-bar a { padding:6px 9px; font-size:11px; }
+  .demo-bar a.hub { margin-left:0; }
+  .subnav .container { flex-wrap:wrap; }
+}

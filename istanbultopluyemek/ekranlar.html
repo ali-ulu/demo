@@ -39,7 +39,7 @@
   .card h3 { margin:0; font-size:16px; line-height:1.25; }
   .card p { margin:0; color:var(--muted); font-size:12.5px; }
   .badge { display:inline-block; width:max-content; margin-top:auto; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:4px 8px; border-radius:99px; background:var(--green-soft); color:var(--green); }
-  .badge.login { background:#fff1e5; color:var(--brand-dark); }
+  .badge.login, .badge.demo { background:#fff1e5; color:var(--brand-dark); }
   .badge.info { background:#eef3fb; color:#315b96; }
   footer { margin-top:38px; padding:26px 0 38px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; }
   footer a { color:var(--brand-dark); font-weight:700; }
@@ -63,7 +63,7 @@
   <div class="hero">
     <span class="eyebrow">Demo ekran rehberi</span>
     <h1>Tüm ekranlar tek sayfada.</h1>
-    <p class="lead">Müşteri, firma ve yönetim akışlarının tamamını buradan açabilirsiniz. Giriş gerektiren ekranlarda aşağıdaki demo hesaplarını kullanın.</p>
+    <p class="lead">Müşteri, firma ve yönetim akışlarının tamamını buradan açabilirsiniz. Firma ve yönetim kartları demo oturumunu otomatik açar; dilerseniz giriş ekranlarını da deneyebilirsiniz.</p>
     <div class="notice"><span>ℹ️</span><div><strong>Önizleme notu:</strong> Veriler tarayıcıda tutulur; ödeme 4242 test kartıyla simüle edilir. Gerçek tahsilat, e-posta veya SMS gönderilmez.</div></div>
     <div class="creds">
       <div class="cred"><b>Yönetici</b><code>admin@istanbultopluyemek.com</code> · <code>demo1234</code></div>
@@ -89,11 +89,11 @@
     <div class="grid">
       <a class="card" href="./app.html#/firma/giris"><span class="num">08</span><h3>Firma girişi</h3><p>Demo firma hesabıyla giriş.</p><span class="badge">Herkese açık</span></a>
       <a class="card" href="./app.html#/firma/basvuru"><span class="num">09</span><h3>Firma başvurusu</h3><p>İşletme bilgileri, ilçe/menü kapsamı ve belge yükleme.</p><span class="badge">Herkese açık</span></a>
-      <a class="card" href="./app.html#/firma"><span class="num">10</span><h3>Firma paneli</h3><p>Bölgedeki açık talepler, bildirimler ve teklifler.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/firma/belgeler"><span class="num">11</span><h3>Belgelerim</h3><p>Belge durumları ve yeni belge yükleme.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/firma?demo=supplier"><span class="num">10</span><h3>Firma paneli</h3><p>Bölgedeki açık talepler, bildirimler ve teklifler.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/firma/belgeler?demo=supplier"><span class="num">11</span><h3>Belgelerim</h3><p>Belge durumları ve yeni belge yükleme.</p><span class="badge demo">Demo oturumu</span></a>
       <a class="card" href="./app.html#/firma/profil/1"><span class="num">12</span><h3>Herkese açık firma profili</h3><p>Firma tanıtımı, ilçe kapsamı ve menü türleri.</p><span class="badge">Herkese açık</span></a>
-      <a class="card" href="./app.html#/firma/talep/2"><span class="num">13</span><h3>Teklif hazırlama</h3><p>Kişi başı fiyat, menü özeti ve “Öde ve teklifi gönder”.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/firma/talep/2"><span class="num">14</span><h3>Teklif ödeme ekranı</h3><p>Teklif oluşturduktan sonra 299 TL test ödemesi.</p><span class="badge info">Akış içinde</span></a>
+      <a class="card" href="./app.html#/firma/talep/2?demo=supplier"><span class="num">13</span><h3>Teklif hazırlama</h3><p>Kişi başı fiyat, menü özeti ve “Öde ve teklifi gönder”.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/firma/talep/2?demo=supplier"><span class="num">14</span><h3>Teklif ödeme ekranı</h3><p>Teklif oluşturduktan sonra 299 TL test ödemesi.</p><span class="badge info">Akış içinde</span></a>
     </div>
   </section>
 
@@ -101,16 +101,16 @@
     <div class="sec-head"><h2>Yönetim ekranları</h2><p>Onay, eşleştirme, ödeme, banner ve raporlar</p></div>
     <div class="grid">
       <a class="card" href="./app.html#/admin/giris"><span class="num">15</span><h3>Yönetici girişi</h3><p>Demo yönetici hesabıyla giriş.</p><span class="badge">Herkese açık</span></a>
-      <a class="card" href="./app.html#/admin"><span class="num">16</span><h3>Platform özeti</h3><p>Talepler, onaylı firmalar, teklifler ve net gelir.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/talepler"><span class="num">17</span><h3>Talep yönetimi</h3><p>Tüm talepler, teklif sayıları ve durumlar.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/talep/1"><span class="num">18</span><h3>Talep detayı</h3><p>Müşteri bilgisi, teklifler ve eşleşme durumu.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/firmalar"><span class="num">19</span><h3>Firma &amp; belge yönetimi</h3><p>Başvurular, belge onayı ve hızlı firma onayı.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/firma/2"><span class="num">20</span><h3>Firma detayı</h3><p>Belgeler, teklifler, ödemeler ve karar alanı.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/odemeler"><span class="num">21</span><h3>Ödemeler &amp; iadeler</h3><p>299 TL teklif ücretleri, iade ve net gelir.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/bolgeler"><span class="num">22</span><h3>Banner &amp; sponsorluk</h3><p>İlçe bazlı banner metni ve sponsor firma.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/raporlar"><span class="num">23</span><h3>Raporlar</h3><p>İlçe, firma ve teklif performansı.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/ayarlar"><span class="num">24</span><h3>Platform ayarları</h3><p>Teklif ücreti, maksimum teklif sayısı ve demo sıfırlama.</p><span class="badge login">Giriş gerekir</span></a>
-      <a class="card" href="./app.html#/admin/bildirimler"><span class="num">25</span><h3>Firma bildirimleri</h3><p>Firma bildirimleri ve okunma durumu.</p><span class="badge login">Giriş gerekir</span></a>
+      <a class="card" href="./app.html#/admin?demo=admin"><span class="num">16</span><h3>Platform özeti</h3><p>Talepler, onaylı firmalar, teklifler ve net gelir.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/talepler?demo=admin"><span class="num">17</span><h3>Talep yönetimi</h3><p>Tüm talepler, teklif sayıları ve durumlar.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/talep/1?demo=admin"><span class="num">18</span><h3>Talep detayı</h3><p>Müşteri bilgisi, teklifler ve eşleşme durumu.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/firmalar?demo=admin"><span class="num">19</span><h3>Firma &amp; belge yönetimi</h3><p>Başvurular, belge onayı ve hızlı firma onayı.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/firma/2?demo=admin"><span class="num">20</span><h3>Firma detayı</h3><p>Belgeler, teklifler, ödemeler ve karar alanı.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/odemeler?demo=admin"><span class="num">21</span><h3>Ödemeler &amp; iadeler</h3><p>299 TL teklif ücretleri, iade ve net gelir.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/bolgeler?demo=admin"><span class="num">22</span><h3>Banner &amp; sponsorluk</h3><p>İlçe bazlı banner metni ve sponsor firma.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/raporlar?demo=admin"><span class="num">23</span><h3>Raporlar</h3><p>İlçe, firma ve teklif performansı.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/ayarlar?demo=admin"><span class="num">24</span><h3>Platform ayarları</h3><p>Teklif ücreti, maksimum teklif sayısı ve demo sıfırlama.</p><span class="badge demo">Demo oturumu</span></a>
+      <a class="card" href="./app.html#/admin/bildirimler?demo=admin"><span class="num">25</span><h3>Firma bildirimleri</h3><p>Firma bildirimleri ve okunma durumu.</p><span class="badge demo">Demo oturumu</span></a>
     </div>
   </section>
 
